@@ -1,27 +1,102 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f0f0f3;
+  --foreground: #1c2024;
+  --card: #ffffff;
+  --border: #e0e1e6;
+  --input-border: #d9d9e0;
+  --link: #0d74ce;
+  --secondary: #60646c;
+  --tertiary: #b0b4ba;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  scroll-behavior: smooth;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Inter", "Noto Sans SC", -apple-system, system-ui, "Segoe UI",
+    Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
+}
+
+@layer components {
+  .section-padding {
+    @apply px-4 sm:px-6 lg:px-8 py-section-lg sm:py-section-xl lg:py-section-xl;
+  }
+
+  .container-max {
+    @apply max-w-7xl mx-auto;
+  }
+
+  .card-base {
+    @apply bg-pure-white rounded-md border border-border-lavender;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-whisper;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 bg-expo-black text-pure-white font-semibold rounded-pill
+      hover:opacity-90 transition-all duration-300;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-6 py-3 bg-pure-white text-near-black font-semibold rounded-pill
+      border border-input-border hover:border-near-black transition-all duration-300;
+  }
+
+  .terminal-line {
+    @apply font-mono text-sm leading-relaxed;
+  }
+
+  .heading-display {
+    @apply text-4xl sm:text-5xl lg:text-6xl font-bold tracking-display-lg leading-[1.1] text-expo-black;
+  }
+
+  .heading-section {
+    @apply text-3xl sm:text-4xl font-semibold tracking-heading leading-[1.1] text-expo-black;
+  }
+
+  .heading-sub {
+    @apply text-xl font-semibold tracking-subheading text-near-black;
+  }
+
+  .text-body {
+    @apply text-base leading-[1.4] text-slate-gray;
+  }
+
+  .text-body-lg {
+    @apply text-lg leading-[1.4] text-slate-gray;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f0f0f3;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b0b4ba;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #60646c;
 }
